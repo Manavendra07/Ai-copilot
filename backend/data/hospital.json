@@ -1,0 +1,61 @@
+{
+  "company_name": "City Care Multi-Specialty Hospital",
+  "industry": "Healthcare & Medical Services",
+  "contact": {
+    "emergency_helpline": "1066",
+    "ambulance_service": "1080",
+    "reception": "+91-11-23456789",
+    "email": "info@citycarehospital.in",
+    "address": "14 MG Road, New Delhi, 110001"
+  },
+  "operational_hours": {
+    "emergency": "24/7 Hours",
+    "opd_timings": "09:00 AM to 08:00 PM, Monday to Saturday",
+    "visiting_hours": "11:00 AM - 01:00 PM and 05:00 PM - 07:00 PM daily"
+  },
+  "departments_and_doctors": [
+    {
+      "department": "Cardiology",
+      "doctors": [
+        {"name": "Dr. Ramesh Nair", "qualification": "MD, DM Cardiology", "experience": "15 Years", "fee": 1200},
+        {"name": "Dr. Anita Singh", "qualification": "MD Cardiology", "experience": "10 Years", "fee": 1000}
+      ]
+    },
+    {
+      "department": "Orthopedics",
+      "doctors": [
+        {"name": "Dr. Vivek Mehta", "qualification": "MS Ortho", "experience": "12 Years", "fee": 900}
+      ]
+    },
+    {
+      "department": "Pediatrics",
+      "doctors": [
+        {"name": "Dr. Sanjay Gupta", "qualification": "MD Pediatrics", "experience": "20 Years", "fee": 800}
+      ]
+    }
+  ],
+  "facilities": [
+    "24/7 Pharmacy",
+    "Pathology & Diagnostics Lab",
+    "Intensive Care Unit (ICU)",
+    "Neonatal Intensive Care Unit (NICU)",
+    "Blood Bank",
+    "In-house Cafeteria"
+  ],
+  "insurance_partners": [
+    "Star Health Insurance",
+    "HDFC ERGO",
+    "ICICI Lombard",
+    "Bajaj Allianz"
+  ],
+  "faq": [
+    {
+      "question": "Do you offer cashless mediclaim?",
+      "answer": "Yes, we have tie-ups with all major health insurance providers for cashless facilities. Please inquire at the TPA desk on the Ground Floor."
+    },
+    {
+      "question": "Are private rooms available?",
+      "answer": "Yes, we offer General Wards, Twin Sharing, Single Private Rooms, and VIP Suites. Availability depends on current occupancy."
+    }
+  ]
+}

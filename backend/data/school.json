@@ -1,0 +1,49 @@
+{
+  "company_name": "Greenwood High International School",
+  "industry": "Education & Academics",
+  "contact": {
+    "phone": "+91-22-2555-1010",
+    "email": "admissions@greenwoodhigh.in",
+    "website": "www.greenwoodhigh.in",
+    "address": "45 Knowledge Park, Andheri West, Mumbai, 400053"
+  },
+  "academics": {
+    "affiliation": "CBSE and Cambridge IGCSE",
+    "classes_offered": "Pre-Nursery to Grade 12",
+    "streams_in_high_school": ["Science (PCM/PCB)", "Commerce", "Humanities"],
+    "timings": {
+      "kindergarten": "08:30 AM to 12:30 PM",
+      "primary": "08:00 AM to 02:30 PM",
+      "middle_and_high_school": "08:00 AM to 03:00 PM"
+    }
+  },
+  "fees_structure_annual": {
+    "kindergarten": "INR 85,000",
+    "primary": "INR 1,10,000",
+    "middle_school": "INR 1,35,000",
+    "high_school": "INR 1,60,000"
+  },
+  "transport_and_facilities": [
+    "GPS-enabled AC Buses with female attendants",
+    "Smart Classrooms with Interactive Whiteboards",
+    "Physics, Chemistry, Biology, and Advanced Computer Labs",
+    "Indoor Sports Complex (Swimming, Badminton, Table Tennis)",
+    "Hygienic Cafeteria with nutritional planning"
+  ],
+  "extracurricular": [
+    "Robotics Club",
+    "Model United Nations (MUN)",
+    "Music and Performing Arts",
+    "Equestrian & Horse Riding"
+  ],
+  "faq": [
+    {
+      "question": "What is the admission procedure?",
+      "answer": "Admissions typically begin in November. Parents need to apply online, followed by an interactive session for primary classes and an entrance test for higher grades."
+    },
+    {
+      "question": "Is the bus fee included in the annual fee?",
+      "answer": "No, transport fee is calculated separately based on the distance zone from the school."
+    }
+  ]
+}

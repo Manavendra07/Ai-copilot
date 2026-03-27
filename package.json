@@ -1,0 +1,14 @@
+{
+  "name": "office-ai-copilot",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "start": "concurrently \"npm run start --workspace=backend\" \"npm run dev --workspace=frontend\""
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}

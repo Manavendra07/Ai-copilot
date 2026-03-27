@@ -1,0 +1,56 @@
+{
+  "company_name": "TechNova Solutions",
+  "industry": "Software & Information Technology",
+  "contact": {
+    "phone": "+91-80-555-1234",
+    "email": "contact@technovasolutions.in",
+    "address": "Tech Park, Tower B, Electronic City, Bengaluru, 560100"
+  },
+  "departments": [
+    {
+      "name": "Human Resources",
+      "head": "Priya Sharma",
+      "email": "hr@technovasolutions.in",
+      "functions": ["Recruitment", "Employee Engagement", "Payroll"]
+    },
+    {
+      "name": "Engineering",
+      "head": "Rahul Desai",
+      "email": "engineering@technovasolutions.in",
+      "functions": ["Software Development", "Quality Assurance", "DevOps"]
+    },
+    {
+      "name": "Sales & Marketing",
+      "head": "Rohan Gupta",
+      "email": "sales@technovasolutions.in",
+      "functions": ["B2B Sales", "Digital Marketing", "Public Relations"]
+    }
+  ],
+  "policies": {
+    "working_hours": "09:30 AM to 06:30 PM, Monday to Friday",
+    "leave_policy": {
+      "casual_leaves": 12,
+      "sick_leaves": 10,
+      "earned_leaves": 15,
+      "maternity_leave": "26 Weeks",
+      "paternity_leave": "2 Weeks"
+    },
+    "work_from_home": "Hybrid Model: 3 days in-office, 2 days remote."
+  },
+  "facilities": [
+    "High-speed Wi-Fi network (Guest Password: TechNovaGuest2026)",
+    "Cafeteria (Breakfast & Lunch provided for free)",
+    "Gymnasium & Recreation Room (Pool table, Table Tennis)",
+    "EV Charging Stations in the basement"
+  ],
+  "faq": [
+    {
+      "question": "How do I raise an IT support ticket?",
+      "answer": "You can raise it via the TechNova Intranet Portal under the IT Support section."
+    },
+    {
+      "question": "When is the salary credited?",
+      "answer": "Salaries are processed and credited on the last working day of every month."
+    }
+  ]
+}
