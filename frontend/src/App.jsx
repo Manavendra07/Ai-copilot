@@ -88,7 +88,7 @@ function App() {
     const urls = {
       hospital: "https://www.fortishealthcare.com/location/fortis-hospital-noida",
       school: "https://www.dpsnoida.co.in/",
-      office: "https://www.google.com/about/", // Placeholder
+      office: "https://www.google.com/about/",
     };
 
     const targetUrl = urls[companyId];
@@ -104,7 +104,6 @@ function App() {
       const data = await resp.json();
       if (data.success) {
         alert(`Successfully synced knowledge for ${config.fullName}!`);
-        // Refresh chat history to reflect new knowledge if needed
         handleContextChange(companyId);
       } else {
         alert(`Sync failed: ${data.error}`);
