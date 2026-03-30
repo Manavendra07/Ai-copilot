@@ -30,7 +30,7 @@ export const CONTEXT_CONFIG = {
   hospital: {
     id: "hospital",
     name: "Hospital",
-    fullName: "City Care Hospital",
+    fullName: "Max Hospital",
     description: "Medical support, appointments, departments & emergency info",
     icon: Building2,
     color: "cyan",
@@ -49,7 +49,7 @@ export const CONTEXT_CONFIG = {
   school: {
     id: "school",
     name: "School",
-    fullName: "Greenwood High School",
+    fullName: "NIT Collage",
     description: "Academics, fees, admissions, transport & extracurriculars",
     icon: GraduationCap,
     color: "emerald",
@@ -68,7 +68,7 @@ export const CONTEXT_CONFIG = {
   office: {
     id: "office",
     name: "Office",
-    fullName: "TechNova Solutions",
+    fullName: "ENS Enterprises",
     description: "HR policies, IT support, leave management & facilities",
     icon: Briefcase,
     color: "violet",

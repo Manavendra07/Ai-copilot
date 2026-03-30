@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import axios from "axios";
+import profileimg from "../assets/ab.jpg";
 import {
   Bot,
   FileText,
@@ -43,9 +44,10 @@ export default function ChatPanel({
     if (!userMsg.trim()) return;
 
     setMessage("");
+    const userTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     const newChatHistory = [
       ...chatHistory,
-      { role: "user", text: userMsg, time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) },
+      { role: "user", text: userMsg, time: userTime },
     ];
     setChatHistory(newChatHistory);
 
@@ -55,43 +57,96 @@ export default function ChatPanel({
 
     setIsLoading(true);
 
+    // Add a placeholder bot message for streaming
+    const botTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+    setChatHistory((prev) => [
+      ...prev,
+      { role: "bot", text: "", time: botTime, suggestions: [], isStreaming: true },
+    ]);
+
     try {
-      const response = await axios.post("http://localhost:5000/api/chat", {
-        companyId,
-        message: userMsg,
-        history: newChatHistory.map((c) => ({ role: c.role, text: c.text })),
+      const response = await fetch("http://localhost:5000/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          companyId,
+          message: userMsg,
+          history: newChatHistory
+            .slice(-6)                                          // Only send last 6 msgs
+            .map((c) => ({ role: c.role, text: c.text })),
+        }),
       });
 
-      setChatHistory((prev) => [
-        ...prev,
-        {
-          role: "bot",
-          text: response.data.reply,
-          suggestions: response.data.suggestions,
-          time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-        },
-      ]);
-    } catch (error) {
-      if (error.response?.data?.reply) {
-        setChatHistory((prev) => [
-          ...prev,
-          {
-            role: "bot",
-            text: error.response.data.reply,
-            suggestions: error.response.data.suggestions || [],
-            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-          },
-        ]);
-      } else {
-        setChatHistory((prev) => [
-          ...prev,
-          {
-            role: "bot",
-            text: "**Oops!** Server is unreachable right now. Please check if the backend is running.",
-            time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-          },
-        ]);
+      if (!response.ok) throw new Error("Failed to connect to server");
+
+      const reader = response.body.getReader();
+      const decoder = new TextDecoder();
+      let accumulatedText = "";
+      let buffer = "";
+
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+        buffer = lines.pop(); // Keep the last incomplete line in the buffer
+
+        for (const line of lines) {
+          if (line.trim() === "") continue;
+          if (line.startsWith("data: ")) {
+            try {
+              const data = JSON.parse(line.slice(6));
+              
+              if (data.chunk) {
+                accumulatedText += data.chunk;
+                // Don't show the suggestions separator in the stream
+                const displayBody = accumulatedText.split('---SUGGESTIONS---')[0];
+                
+                setChatHistory((prev) => {
+                  const updated = [...prev];
+                  const lastIdx = updated.length - 1;
+                  if (updated[lastIdx]?.role === "bot") {
+                    updated[lastIdx] = { ...updated[lastIdx], text: displayBody };
+                  }
+                  return updated;
+                });
+              } else if (data.final) {
+                setChatHistory((prev) => {
+                  const updated = [...prev];
+                  const lastIdx = updated.length - 1;
+                  if (updated[lastIdx]?.role === "bot") {
+                    updated[lastIdx] = { 
+                      ...updated[lastIdx], 
+                      text: data.reply, 
+                      suggestions: data.suggestions,
+                      isStreaming: false 
+                    };
+                  }
+                  return updated;
+                });
+              } else if (data.error) {
+                throw new Error(data.error);
+              }
+            } catch (e) {
+              // Ignore partial JSON parse errors
+              console.warn("JSON parse error for SSE data chunk:", e);
+            }
+          }
+        }
       }
+    } catch (error) {
+      console.error("Chat Error:", error);
+      setChatHistory((prev) => {
+        const updated = [...prev];
+        const lastIdx = updated.length - 1;
+        updated[lastIdx] = {
+          ...updated[lastIdx],
+          text: `**Error:** ${error.message || "Something went wrong."}`,
+          isStreaming: false,
+        };
+        return updated;
+      });
     } finally {
       setIsLoading(false);
     }
@@ -106,8 +161,8 @@ export default function ChatPanel({
         {/* Header */}
         <header className="flex items-center justify-between px-4 py-3.5 border-b border-[#e5e7eb] bg-white">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 shadow-[0_2px_8px_rgba(37,99,235,0.25)]" style={{ background: "linear-gradient(135deg, #2563eb, #3b82f6)" }}>
-              <Bot size={20} color="#fff" />
+            <div className="w-11 h-11 rounded-full flex items-center justify-center shrink-0 shadow-[0_2px_8px_rgba(37,99,235,0.25)]" style={{ background: "linear-gradient(135deg, #2563eb, #3b82f6)" }}>
+              <img src={profileimg} className="w-full h-full rounded-full object-cover" alt="" />
             </div>
             <div>
               <h2 className="text-[15px] font-bold text-[#111827] leading-[1.3] m-0">{config.fullName || "Office Assistant"}</h2>

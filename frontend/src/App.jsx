@@ -188,22 +188,14 @@ function App() {
                 )}
               </div>
 
-              {/* Smart Sync Button */}
-              <button
-                onClick={handleSync}
-                disabled={isSyncing}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl border transition-all active:scale-95 ${
-                  isSyncing 
-                    ? "bg-white/5 border-white/5 text-slate-500 cursor-not-allowed" 
-                    : "bg-white/5 border-white/10 text-slate-300 hover:bg-white/10 hover:border-white/20"
-                }`}
-                title="Sync Knowledge from Website"
-              >
-                <RefreshCw size={18} className={`${isSyncing ? "animate-spin text-violet-400" : ""}`} />
-                <span className="text-sm font-semibold hidden md:block">
-                  {isSyncing ? "Syncing..." : "Sync"}
-                </span>
-              </button>
+              {/* Right Side: Contact / About (Simple) */}
+              <div className="hidden md:flex items-center gap-6">
+                <a href="#features" className="text-sm font-medium text-slate-400 hover:text-white transition-colors">Features</a>
+                <a href="#about" className="text-sm font-medium text-slate-400 hover:text-white transition-colors">About</a>
+                <button className="px-5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-white text-sm font-semibold hover:bg-white/10 transition-all">
+                  Contact Sales
+                </button>
+              </div>
 
               {/* Ask with AI Button */}
               <button
@@ -249,7 +241,7 @@ function App() {
                   className="flex items-center justify-center gap-3 px-9 py-3.5 text-base font-bold rounded-3xl w-full sm:w-auto transition-all hover:scale-105 active:scale-95 shadow-xl"
                   style={{ background: landing.colors.gradient }}
                 >
-                  <Bot size={22} />
+                <Sparkles size={18} />
                   {landing.heroCta}
                   <ArrowRight size={20} />
                 </button>
@@ -370,7 +362,7 @@ function App() {
               onClick={() => setIsChatOpen(true)}
               className="relative z-10 flex items-center gap-3 bg-white text-[#111827] px-10 py-4 rounded-2xl font-bold text-base hover:bg-white/95 transition-all active:scale-95 shadow-xl"
             >
-              <Bot size={22} />
+                <Sparkles size={18} className="text-blue-400"/>
               Ask with AI
             </button>
           </div>
@@ -403,7 +395,7 @@ function App() {
         className="fixed bottom-6 right-6 z-50 flex items-center gap-3 px-5 py-3 rounded-full text-sm font-bold shadow-2xl transition-all hover:scale-105 active:scale-95"
         style={{ background: landing.colors.gradient }}
       >
-        <Bot size={20} />
+                <Sparkles size={18} />
         {isChatOpen ? "Close AI" : "Ask AI"}
       </button>
 

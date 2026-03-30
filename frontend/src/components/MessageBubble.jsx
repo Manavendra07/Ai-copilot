@@ -1,6 +1,8 @@
 import React from "react";
 import { Bot } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import profileimg from "../assets/ab.jpg";
+
 
 export default function MessageBubble({ chat, isLast, isLoading, onSuggestionClick, accentColor, userName }) {
   const isUser = chat.role === "user";
@@ -9,8 +11,8 @@ export default function MessageBubble({ chat, isLast, isLoading, onSuggestionCli
     <div className={`flex gap-2 animate-[slide-up-chat_0.3s_cubic-bezier(0.16,1,0.3,1)_both] ${isUser ? "justify-end" : "justify-start items-start"}`}>
       {/* Bot avatar */}
       {!isUser && (
-        <div className="w-7 h-7 min-w-[28px] rounded-full bg-[#eff6ff] border border-[#dbeafe] flex items-center justify-center mt-0.5">
-          <Bot size={14} color="#2563eb" />
+        <div className="w-7 h-7 min-w-7 rounded-full bg-[#eff6ff] border border-[#dbeafe] flex items-center justify-center mt-0.5">
+              <img src={profileimg} className="w-full h-full rounded-full object-cover" alt="" />
         </div>
       )}
 
