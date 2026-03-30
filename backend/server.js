@@ -532,19 +532,26 @@ How to reach the hospital?
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
-  
-  // 🕒 SCHEDULED SYNC: Automatically sync knowledge for all companies every day at midnight
-  cron.schedule('0 0 * * *', async () => {
-    console.log("⏰ Starting daily automated sync for all entities...");
-    for (const [id, info] of Object.entries(ENTITIES)) {
-      try {
-        console.log(`🔄 Auto-syncing ${id}...`);
-        await performSync(id, info.url);
-      } catch (err) {
-        console.error(`❌ Auto-sync failed for ${id}:`, err.message);
+
+// Only start the server if we're not running in a Vercel/serverless environment
+if (process.env.NODE_ENV !== 'production' || !process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+    
+    // 🕒 SCHEDULED SYNC: Automatically sync knowledge for all companies every day at midnight
+    cron.schedule('0 0 * * *', async () => {
+      console.log("⏰ Starting daily automated sync for all entities...");
+      for (const [id, info] of Object.entries(ENTITIES)) {
+        try {
+          console.log(`🔄 Auto-syncing ${id}...`);
+          await performSync(id, info.url);
+        } catch (err) {
+          console.error(`❌ Auto-sync failed for ${id}:`, err.message);
+        }
       }
-    }
+    });
   });
-});
+}
+
+// Export for Vercel Serverless Functions
+export default app;
